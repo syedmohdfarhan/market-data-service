@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Market Data Service</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<!-- ===== LOGIN VIEW ===== -->
+<div id="view-login" class="view">
+    <div class="login-card">
+        <h1>Market Data</h1>
+        <p class="subtitle">Sign in to access live market data</p>
+        <div id="login-error" class="error-msg hidden"></div>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input id="username" type="text" placeholder="admin" autocomplete="username" required/>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" required/>
+            </div>
+            <button type="submit" id="login-btn">Sign In</button>
+        </form>
+    </div>
+</div>
+
+<!-- ===== MARKET OVERVIEW VIEW ===== -->
+<div id="view-market" class="view hidden">
+    <header class="app-header">
+        <div class="header-left">
+            <h1>📈 Market Overview</h1>
+            <span id="last-updated" class="last-updated"></span>
+        </div>
+        <div class="header-right">
+            <span id="current-user" class="user-badge"></span>
+            <button id="logout-btn" class="btn-secondary">Logout</button>
+        </div>
+    </header>
+    <div class="table-container">
+        <table id="market-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Symbol</th>
+                    <th>Last Price</th>
+                    <th>24h Change</th>
+                    <th>24h Volume (USDT)</th>
+                </tr>
+            </thead>
+            <tbody id="market-tbody">
+                <tr><td colspan="5" class="loading">Loading market data...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ===== ORDER BOOK VIEW ===== -->
+<div id="view-orderbook" class="view hidden">
+    <header class="app-header">
+        <div class="header-left">
+            <button id="back-btn" class="btn-back">← Back</button>
+            <h1 id="ob-title">Order Book</h1>
+            <span id="ob-status" class="status-badge connecting">Connecting...</span>
+        </div>
+        <div class="header-right">
+            <span id="ob-user" class="user-badge"></span>
+            <button id="ob-logout-btn" class="btn-secondary">Logout</button>
+        </div>
+    </header>
+    <div class="orderbook-container">
+        <div class="book-side">
+            <h3 class="asks-title">Asks (Sell Orders)</h3>
+            <table>
+                <thead><tr><th>Price</th><th>Size</th></tr></thead>
+                <tbody id="asks-tbody"></tbody>
+            </table>
+        </div>
+        <div class="spread-display">
+            <div id="spread-value">Spread: —</div>
+            <div id="mid-price">Mid: —</div>
+        </div>
+        <div class="book-side">
+            <h3 class="bids-title">Bids (Buy Orders)</h3>
+            <table>
+                <thead><tr><th>Price</th><th>Size</th></tr></thead>
+                <tbody id="bids-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
